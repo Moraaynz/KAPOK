@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KAPOK membantu kelompok mengelola pekerjaan dan kegiatan bersama."
+    />
+    <title>KAPOK - Kelola Kegiatan Kelompok</title>
+    <link rel="stylesheet" href="/app/style.css" />
+    <script src="/app/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="brand" aria-label="KAPOK">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>KAPOK</span>
+      </header>
+      <section class="panel">
+        <span class="eyebrow">Kolaborasi kelompok</span>
+        <h1>Kelola pekerjaan bersama dengan lebih teratur</h1>
+        <p class="description">
+          KAPOK sedang dikembangkan untuk membantu kelompok mengatur akun,
+          workspace, tugas, dan milestone dalam satu aplikasi
+        </p>
+        <section class="auth-section" aria-labelledby="auth-title">
+          <div class="auth-heading">
+            <h2 id="auth-title">Masuk ke akun</h2>
+            <p id="auth-description">Gunakan akun KAPOK atau buat akun baru.</p>
+          </div>
+
+          <div class="auth-tabs" aria-label="Pilih aksi akun">
+            <button id="login-tab" class="auth-tab active" type="button" aria-pressed="true">
+              Masuk
+            </button>
+            <button id="register-tab" class="auth-tab" type="button" aria-pressed="false">
+              Daftar
+            </button>
+          </div>
+
+          <p id="auth-message" class="form-message" role="status" aria-live="polite" hidden></p>
+
+          <form id="login-form" class="auth-form">
+            <div class="form-field">
+              <label for="login-email">Email</label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button class="button-primary" type="submit">Masuk</button>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden>
+            <div class="form-field">
+              <label for="register-name">Nama</label>
+              <input
+                id="register-name"
+                name="name"
+                type="text"
+                maxlength="100"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="register-email">Email</label>
+              <input
+                id="register-email"
+                name="email"
+                type="email"
+                maxlength="255"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="register-password">Password (minimal 8 karakter)</label>
+              <input
+                id="register-password"
+                name="password"
+                type="password"
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+            <button class="button-primary" type="submit">Buat akun</button>
+          </form>
+
+          <section id="profile-panel" class="profile-panel" aria-live="polite" hidden>
+            <h3 id="profile-name"></h3>
+            <p id="profile-email"></p>
+            <section class="workspace-section" aria-labelledby="workspace-title">
+              <div class="workspace-heading">
+                <h4 id="workspace-title">Workspace saya</h4>
+                <p>Buat workspace untuk mulai mengatur kegiatan kelompok.</p>
+              </div>
+              <form id="workspace-form" class="workspace-form">
+                <div class="form-field">
+                  <label for="workspace-name">Nama workspace</label>
+                  <input
+                    id="workspace-name"
+                    name="name"
+                    type="text"
+                    maxlength="100"
+                    required
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="workspace-description">Deskripsi (opsional)</label>
+                  <textarea
+                    id="workspace-description"
+                    name="description"
+                    maxlength="1000"
+                    rows="3"
+                  ></textarea>
+                </div>
+                <button class="button-primary" type="submit">Buat workspace</button>
+              </form>
+              <p
+                id="workspace-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+              <div id="workspace-list" class="workspace-list" aria-live="polite"></div>
+
+              <section class="task-section" aria-labelledby="task-title" hidden>
+                <div class="workspace-heading">
+                  <h4 id="task-title">Tugas workspace</h4>
+                  <p id="selected-workspace-name"></p>
+                </div>
+                <form id="task-form" class="workspace-form">
+                  <div class="form-field">
+                    <label for="task-title-input">Judul tugas</label>
+                    <input
+                      id="task-title-input"
+                      name="title"
+                      type="text"
+                      maxlength="150"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="task-description">Deskripsi (opsional)</label>
+                    <textarea
+                      id="task-description"
+                      name="description"
+                      maxlength="2000"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="task-due-date">Deadline (opsional)</label>
+                    <input id="task-due-date" name="due_date" type="date" />
+                  </div>
+                  <div class="form-field">
+                    <label for="task-status">Status</label>
+                    <select id="task-status" name="status">
+                      <option value="To Do">To Do</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Done">Done</option>
+                    </select>
+                  </div>
+                  <button class="button-primary" type="submit">Tambah tugas</button>
+                </form>
+                <p
+                  id="task-message"
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+                <div id="task-list" class="task-list" aria-live="polite"></div>
+              </section>
+
+              <section class="milestone-section" aria-labelledby="milestone-title" hidden>
+                <div class="workspace-heading">
+                  <h4 id="milestone-title">Milestone workspace</h4>
+                  <p>Catat pencapaian penting yang ingin dicapai kelompok.</p>
+                </div>
+                <form id="milestone-form" class="workspace-form">
+                  <div class="form-field">
+                    <label for="milestone-name">Nama milestone</label>
+                    <input
+                      id="milestone-name"
+                      name="name"
+                      type="text"
+                      maxlength="150"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="milestone-description">Deskripsi (opsional)</label>
+                    <textarea
+                      id="milestone-description"
+                      name="description"
+                      maxlength="2000"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="milestone-target-date">Tanggal target (opsional)</label>
+                    <input id="milestone-target-date" name="target_date" type="date" />
+                  </div>
+                  <div class="form-field">
+                    <label for="milestone-status">Status</label>
+                    <select id="milestone-status" name="status">
+                      <option value="Planned">Planned</option>
+                      <option value="Achieved">Achieved</option>
+                    </select>
+                  </div>
+                  <button class="button-primary" type="submit">Tambah milestone</button>
+                </form>
+                <p
+                  id="milestone-message"
+                  class="form-message"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+                <div id="milestone-list" class="milestone-list" aria-live="polite"></div>
+              </section>
+            </section>
+            <button id="logout-button" class="button-secondary" type="button">Keluar</button>
+          </section>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

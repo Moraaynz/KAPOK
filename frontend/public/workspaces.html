@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Workspace - KAPOK</title>
+    <link rel="stylesheet" href="/app/style.css" />
+    <script src="/app/workspaces.js" defer></script>
+  </head>
+  <body class="workspace-page">
+    <main class="workspace-shell">
+      <header class="workspace-topbar">
+        <a class="back-link" href="/app/dashboard.html">&#8592; Kembali ke menu</a>
+        <button id="workspaces-logout" class="button-secondary" type="button">Keluar</button>
+      </header>
+      <section class="workspace-header">
+        <span class="eyebrow">Workspace</span>
+        <h1>Daftar workspace</h1>
+        <p>Pilih workspace untuk membuka tugas dan milestone.</p>
+      </section>
+      <p id="workspaces-message" class="form-message" role="status" aria-live="polite" hidden></p>
+      <section class="detail-panel">
+        <form id="workspace-form" class="workspace-form">
+          <div class="form-field">
+            <label for="workspace-name">Nama workspace</label>
+            <input id="workspace-name" name="name" type="text" maxlength="100" required />
+          </div>
+          <div class="form-field">
+            <label for="workspace-description">Deskripsi (opsional)</label>
+            <textarea id="workspace-description" name="description" maxlength="1000" rows="3"></textarea>
+          </div>
+          <button class="button-primary" type="submit">Buat workspace</button>
+        </form>
+      </section>
+
+      <section class="pending-task-summary" aria-labelledby="pending-task-title">
+        <div class="workspace-heading">
+          <h2 id="pending-task-title">Tugas belum selesai</h2>
+          <p>Tugas berstatus To Do dan In Progress.</p>
+        </div>
+        <div id="pending-task-list" class="pending-task-list" aria-live="polite"></div>
+      </section>
+
+      <div id="workspace-list" class="workspace-grid"></div>
+    </main>
+  </body>
+</html>

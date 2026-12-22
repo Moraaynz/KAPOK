@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workspace - KAPOK</title>
+    <link rel="stylesheet" href="/app/style.css" />
+    <script src="/app/workspace.js" defer></script>
+  </head>
+  <body class="workspace-page">
+    <main class="workspace-shell">
+      <header class="workspace-topbar">
+        <a class="back-link" href="/app/workspaces.html">&#8592; Kembali ke menu</a>
+        <button id="workspace-logout" class="button-secondary" type="button">Keluar</button>
+      </header>
+
+      <section class="workspace-header">
+        <span class="eyebrow">Workspace</span>
+        <h1 id="workspace-name">Memuat workspace...</h1>
+        <p id="workspace-description"></p>
+      </section>
+
+      <p id="workspace-page-message" class="form-message" role="status" aria-live="polite" hidden></p>
+
+      <section class="workspace-content">
+        <article class="detail-panel member-panel">
+          <h2>Anggota workspace</h2>
+          <form id="member-form" class="workspace-form">
+            <div class="form-field">
+              <label for="member-email">Email akun yang akan ditambahkan</label>
+              <input id="member-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <button class="button-primary" type="submit">Tambah anggota</button>
+          </form>
+          <div id="member-list" class="member-list" aria-live="polite"></div>
+        </article>
+
+        <article class="detail-panel">
+          <h2>Tugas</h2>
+          <form id="task-form" class="workspace-form">
+            <div class="form-field">
+              <label for="task-title-input">Judul tugas</label>
+              <input id="task-title-input" name="title" type="text" maxlength="150" required />
+            </div>
+            <div class="form-field">
+              <label for="task-description">Deskripsi</label>
+              <textarea id="task-description" name="description" maxlength="2000" rows="3"></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="task-due-date">Deadline</label>
+                <input id="task-due-date" name="due_date" type="date" />
+              </div>
+              <div class="form-field">
+                <label for="task-status">Status</label>
+                <select id="task-status" name="status">
+                  <option value="To Do">To Do</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Done">Done</option>
+                </select>
+              </div>
+            </div>
+            <button class="button-primary" type="submit">Tambah tugas</button>
+          </form>
+          <div id="task-list" class="task-list"></div>
+        </article>
+
+        <article class="detail-panel">
+          <h2>Milestone</h2>
+          <form id="milestone-form" class="workspace-form">
+            <div class="form-field">
+              <label for="milestone-name">Nama milestone</label>
+              <input id="milestone-name" name="name" type="text" maxlength="150" required />
+            </div>
+            <div class="form-field">
+              <label for="milestone-description">Deskripsi</label>
+              <textarea id="milestone-description" name="description" maxlength="2000" rows="3"></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="milestone-target-date">Tanggal target</label>
+                <input id="milestone-target-date" name="target_date" type="date" />
+              </div>
+              <div class="form-field">
+                <label for="milestone-status">Status</label>
+                <select id="milestone-status" name="status">
+                  <option value="Planned">Planned</option>
+                  <option value="Achieved">Achieved</option>
+                </select>
+              </div>
+            </div>
+            <button class="button-primary" type="submit">Tambah milestone</button>
+          </form>
+          <div id="milestone-list" class="milestone-list"></div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
